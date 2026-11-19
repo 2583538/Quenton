@@ -1,0 +1,22 @@
+# 腾讯视频 / 播放与登录主域
+HOST-SUFFIX,qq.com
+HOST-SUFFIX,url.cn
+HOST-SUFFIX,qdurl.cn
+
+# 封面图与静态资源
+HOST-SUFFIX,gtimg.com
+HOST-SUFFIX,gtimg.cn
+HOST-SUFFIX,qpic.cn
+HOST-SUFFIX,qlogo.cn
+HOST-SUFFIX,idqqimg.com
+
+# 视频流 CDN 与 302 跳转常见域
+HOST-SUFFIX,myqcloud.com
+HOST-SUFFIX,qcloud.com
+HOST-SUFFIX,qcloudcdn.com
+HOST-SUFFIX,tencent-cloud.net
+HOST-SUFFIX,tencentyun.com
+HOST-SUFFIX,tencentcs.com
+HOST-SUFFIX,cdn-go.cn
+HOST-SUFFIX,smtcdns.net
+HOST-SUFFIX,smtcdns.com
