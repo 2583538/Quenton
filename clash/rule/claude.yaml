@@ -1,29 +1,59 @@
+# NAME: Claude
+# DESCRIPTION: Claude / Anthropic 分流规则（网页版、macOS 桌面客户端、Claude Code、API）
+# FORMAT: Clash / Mihomo rule-provider, behavior: classical
+# UPDATED: 2026-12-07
+# CLIENT: Clash Verge Rev / Mihomo Party / Sparkle / ClashX Meta / FlClash 等 Mihomo(Clash Meta) 内核客户端
+# USAGE: rule-providers 中 behavior 必须写 classical；RULE-SET 放在 GEOIP / MATCH 之前
+# NOTE: Anthropic 官方 IP 段来自 platform.claude.com/docs/zh-CN/api/ip-addresses
+
 payload:
-  # ===== Claude / Anthropic 专用分流 =====
+  # ===== macOS 桌面客户端 / Claude Code 进程（客户端整进程走代理，防漏网域名）=====
+  - PROCESS-NAME,Claude
+  - PROCESS-NAME,Claude Helper
+  - PROCESS-NAME,Claude Helper (Renderer)
+  - PROCESS-NAME,Claude Helper (GPU)
+  - PROCESS-NAME,Claude Helper (Plugin)
+  - PROCESS-NAME,claude
+
+  # ===== 核心域名 =====
   - DOMAIN-SUFFIX,anthropic.com
   - DOMAIN-SUFFIX,claude.ai
   - DOMAIN-SUFFIX,claude.com
-  - DOMAIN-SUFFIX,claude.app
+  - DOMAIN-SUFFIX,claude.site
   - DOMAIN-SUFFIX,clau.de
   - DOMAIN-SUFFIX,claudeusercontent.com
   - DOMAIN-SUFFIX,claudemcpclient.com
-  - DOMAIN-SUFFIX,claudemcpcontent.com
 
-  # 常用第三方依赖
-  - DOMAIN,anthropic.auth0.com
-  - DOMAIN-SUFFIX,hcaptcha.com
-  - DOMAIN,cdn.usefathom.com
+  # ===== CDN / 静态资源 =====
   - DOMAIN,servd-anthropic-website.b-cdn.net
   - DOMAIN,anthropic.com.cdn.cloudflare.net
+  - DOMAIN,cdn.usefathom.com
+
+  # ===== 登录认证 / 内容 =====
+  - DOMAIN,anthropic.auth0.com
+  - DOMAIN,anthropic-com.ghost.io
+
+  # ===== 支付（订阅 Pro / Max）=====
+  - DOMAIN-SUFFIX,stripe.com
+  - DOMAIN-SUFFIX,stripe.network
+  - DOMAIN-SUFFIX,stripecdn.com
+
+  # ===== 客服 / 遥测 / 错误上报（Claude 页面会调用，建议同出口）=====
+  - DOMAIN-SUFFIX,intercom.io
+  - DOMAIN-SUFFIX,intercomcdn.com
+  - DOMAIN-SUFFIX,intercomassets.com
   - DOMAIN-SUFFIX,sentry.io
+  - DOMAIN-SUFFIX,datadoghq.com
+  - DOMAIN,browser-intake-us5-datadoghq.com
   - DOMAIN-SUFFIX,statsigapi.net
+  - DOMAIN-SUFFIX,featureassets.org
+  - DOMAIN-SUFFIX,segment.io
+  - DOMAIN-SUFFIX,segment.com
 
-  # Anthropic 官方 IP 段
+  # ===== Claude Code 安装 / 自动更新 =====
+  - DOMAIN,storage.googleapis.com
+
+  # ===== Anthropic 官方 IP 段（AS399358）=====
   - IP-CIDR,160.79.104.0/21,no-resolve
-  - IP-CIDR6,2607:6bc0::/32,no-resolve
-
-  #客户端
-  - PROCESS-NAME,Claude
-  - PROCESS-NAME,Claude.exe
-  - PROCESS-NAME,claude
-  - PROCESS-NAME,claude.exe
+  - IP-CIDR,153.61.224.0/22,no-resolve
+  - IP-CIDR6,2607:6bc0::/48,no-resolve
