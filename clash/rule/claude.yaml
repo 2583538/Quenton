@@ -3,6 +3,7 @@ payload:
   - DOMAIN-SUFFIX,anthropic.com
   - DOMAIN-SUFFIX,claude.ai
   - DOMAIN-SUFFIX,claude.com
+  - DOMAIN-SUFFIX,claude.app
   - DOMAIN-SUFFIX,clau.de
   - DOMAIN-SUFFIX,claudeusercontent.com
   - DOMAIN-SUFFIX,claudemcpclient.com
@@ -10,6 +11,7 @@ payload:
 
   # 常用第三方依赖
   - DOMAIN,anthropic.auth0.com
+  - DOMAIN-SUFFIX,hcaptcha.com
   - DOMAIN,cdn.usefathom.com
   - DOMAIN,servd-anthropic-website.b-cdn.net
   - DOMAIN,anthropic.com.cdn.cloudflare.net
