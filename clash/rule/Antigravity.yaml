@@ -1,0 +1,19 @@
+# >>> Google Antigravity Ruleset <<<
+# DESCRIPTION: Google Antigravity IDE 及后台语言服务器分流规则
+
+payload:
+  # 域名与关键词
+  - DOMAIN-SUFFIX,antigravity.google
+  - DOMAIN-KEYWORD,antigravity
+  # 桌面端与后台语言服务器进程
+  - PROCESS-NAME,Antigravity.exe
+  - PROCESS-NAME,Antigravity
+  - PROCESS-NAME,antigravity-server
+  - PROCESS-NAME,language_server_windows_x64.exe
+  - PROCESS-NAME,language_server_macos_arm
+  - PROCESS-NAME,language_server_macos_x64
+  - PROCESS-NAME,language_server_linux_x64
+  # Antigravity 专用后台 API（避免被泛域名误伤）
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+  - DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+  - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
